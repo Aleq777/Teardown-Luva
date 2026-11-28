@@ -3,10 +3,10 @@
 
 ---@param resultClass Luva.Type
 ---@param classBuilder Luva.Lang.ClassBuilder
-function _LUVA._SetupConvertions(resultClass, classBuilder)
+function _LUVA._SetupConversions(resultClass, classBuilder)
     rawset(resultClass, "__Conversions", { })
 
-    local convertions = resultClass.__Conversions   ---@diagnostic disable-line : invisible
+    local conversions = resultClass.__Conversions   ---@diagnostic disable-line : invisible
     for key, content in pairs(classBuilder) do
         ---@cast content fun(self: Luva.Object): Luva.Object
         -- maybe scalar?
@@ -14,23 +14,23 @@ function _LUVA._SetupConvertions(resultClass, classBuilder)
             if key ~= "default" then
                 switch (key, {
                     ["string"] = function ()
-                        convertions["string"] = content
+                        conversions["string"] = content
                     end,
     
                     ["number"] = function ()
-                        convertions["number"] = content
+                        conversions["number"] = content
                     end,
     
                     ["function"] = function ()
-                        convertions["function"] = content
+                        conversions["function"] = content
                     end,
     
                     ["table"] = function ()
-                        convertions["table"] = content
+                        conversions["table"] = content
                     end,
     
                     ["boolean"] = function ()
-                        convertions["boolean"] = content
+                        conversions["boolean"] = content
                     end,
     
                     default = function () end
@@ -38,7 +38,7 @@ function _LUVA._SetupConvertions(resultClass, classBuilder)
             end
         -- maybe Luva.Object?
         elseif type (key) == "table" then
-            convertions[key] = content
+            conversions[key] = content
         end
     end
 end

@@ -145,7 +145,7 @@ class = function (classBuilder)
 
         _LUVA._SetupDestructor(resultClass, classBuilder.destructor)
 
-        _LUVA._SetupConvertions(resultClass, classBuilder)
+        _LUVA._SetupConversions(resultClass, classBuilder)
     end
 
     return resultClass

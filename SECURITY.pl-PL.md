@@ -17,7 +17,7 @@
 
 | Branch | Wersja | Wersja Luvy | Wsparcie |
 | --- | --- | :---: |
-| Official | 0.0-beta-1.4.0 | 0.0-beta-1.4.0 | TEMP |
+| Official | 0.0-beta-1.4.X | 0.0-beta-1.4.X | TEMP |
 
 ### Wersje Lua
 

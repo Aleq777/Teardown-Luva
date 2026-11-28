@@ -20,9 +20,13 @@ if setmetatable == nil or getmetatable == nil or dofile == nil then
     error ("Luva framework environmental requirements haven't met: metatables, dofile")
 end
 
+if _VERSION ~= "Lua 5.1" then
+    error ("Invalid Lua version - for Teardown API required is Lua 5.1. Change it in your editor/IDE!")
+end
+
 
 ---@diagnostic disable-next-line : undefined-global
-#include "Luva/Config.lua"
+import "Luva.Config"
 
 --- Luva's usable module
 Luva = { }
