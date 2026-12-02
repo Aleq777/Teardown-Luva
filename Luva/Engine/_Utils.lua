@@ -69,6 +69,15 @@ _LUVA.Utils = {
         end)
     end,
 
+    --- Injects all properties from `properties` table by `rawset`
+    ---@param obj table
+    ---@param properties table
+    RawInjectProperties = function (obj, properties)
+        for k, v in pairs(properties) do
+            rawset(obj, k, v)
+        end
+    end,
+
     --- Does table `tab` have `value` (value)?
     ---@param tab table
     ---@param value any
@@ -84,6 +93,21 @@ _LUVA.Utils = {
         return false
     end,
 
+    --- Does table `tab` have any value of `values` table?
+    ---@param tab table
+    ---@param values table
+    ---@return boolean
+    ---@nodiscard
+    HasAnyOf = function (tab, values)
+        for _, tabItem in pairs(tab) do
+            if _LUVA.Utils.Has(values, tabItem) then
+                return true
+            end
+        end
+
+        return false
+    end,
+
     --- Returns the keys in the `tab` table
     ---@generic T
     ---@param tab table<T, Luva.Dynamic>
@@ -91,7 +115,7 @@ _LUVA.Utils = {
     ---@nodiscard
     KeysOf = function (tab)
         local result = { }
-        
+
         for key, _ in pairs(tab) do
             table.insert(result, key)
         end
@@ -141,15 +165,16 @@ _LUVA.Utils = {
         return true
     end,
 
-    --- Iterates through Luva.Object fields
-    ---@generic T : Luva.Object
-    ---@param obj T
+    --- Iterates through Luva.Object
+    ---@param obj Luva.Object
     ---@param func fun(index: string, value: any)
     Entries = function (obj, func)
-        for _, propName in ipairs { "__Methods", "__Constants", "__Fields", "__Accessors" } do
-            for k, v in pairs(obj[propName]) do
-                func(k, v)
-            end
+        for identifier, _accessor in pairs(obj.__Type.__Prototype.__Accessors) do  ---@diagnostic disable-line : invisible
+            func(identifier, _accessor.get(obj))
+        end
+
+        for identifier, _field in pairs(obj.__FieldValues) do    ---@diagnostic disable-line : invisible
+            func(identifier, _field)
         end
     end,
 
@@ -179,27 +204,29 @@ _LUVA.Utils = {
         -- return false
     end,
 
+    --- Checks, if `expr` is a scalar type
+    ---@param expr any
+    ---@return boolean isType
+    ---@nodiscard
+    IsScalarType = function (expr)
+        return type (expr) == "string" and _LUVA.Utils.Has(_LUVA.Utils.ScalarLuaTypes, expr)
+    end,
+
+    --- Checks, if `expr` is a Luva.Type
+    ---@param expr any
+    ---@return boolean isType
+    ---@nodiscard
+    IsLuvaType = function (expr)
+        return type (expr) == "table" and expr.__Type == Luva.Type
+    end,
+
     --- Checks, if the provided `expr` is Luva.Type or type. <br />
     ---@param expr any
     ---@return boolean isType
     ---@nodiscard
     ---@see _LUVA.Utils.IsInstance Inverse of this function
     IsType = function (expr)
-        local _type = type (expr)
-
-        return switch (_type, {
-            ["string"] = function ()
-                return _LUVA.Utils.Has(_LUVA.Utils.ScalarLuaTypes, _type)
-            end,
-
-            ["table"] = function ()
-                return kindof (expr) == "luva_type"
-            end,
-
-            default = function ()
-                return false
-            end
-        })
+        return _LUVA.Utils.IsLuvaType(expr) or _LUVA.Utils.IsScalarType(expr)
     end,
 
     --- Checkes, if the provided `expr` is a clean value and not a type-representative. <br />
@@ -208,7 +235,7 @@ _LUVA.Utils = {
     ---@nodiscard
     ---@see _LUVA.Utils.IsType Inverse of this function
     IsInstance = function (expr)
-        return not _LUVA.Utils.IsType(expr)
+        return kindof (expr, "instance")
     end,
 
     --[[

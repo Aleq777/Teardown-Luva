@@ -16,23 +16,23 @@ function _LUVA._SetupConversions(resultClass, classBuilder)
                     ["string"] = function ()
                         conversions["string"] = content
                     end,
-    
+
                     ["number"] = function ()
                         conversions["number"] = content
                     end,
-    
+
                     ["function"] = function ()
                         conversions["function"] = content
                     end,
-    
+
                     ["table"] = function ()
                         conversions["table"] = content
                     end,
-    
+
                     ["boolean"] = function ()
                         conversions["boolean"] = content
                     end,
-    
+
                     default = function () end
                 })
             end

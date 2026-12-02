@@ -6,7 +6,7 @@
 --- If it doesn't exist, returns `nil`. <br />
 --- On Luva.Object's, it calls the default constructor. <strong>Watch out for uninitialised fields!!!</strong> <br />
 --- This function has defined values for all basic scalar Lua types.
----@param _type Luva.Type|type Cannot be empty nor a ready-value
+---@param _type Luva.MixedType Cannot be empty nor a ready-value
 ---@return Luva.Object|Luva.Dynamic|nil
 ---@nodiscard
 default = function (_type)

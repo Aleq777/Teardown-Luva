@@ -16,45 +16,44 @@ do
 end
 
 ---@param _class Luva.Type
----@param ... any[]
 ---@return Luva.Object
 ---@nodiscard
-function _LUVA._GeneralConstructor(_class, ...)
+function _LUVA._GeneralConstructor(_class)
+    local instance = _LUVA.OOP.CreateInstance(_class)
+    local proto = _class.__Prototype    ---@diagnostic disable-line : invisible
 
-    ---@type Luva.Object
-    local instance = { }    ---@diagnostic disable-line : missing-fields
-
-    local proto = _class.__Prototype --[[@as Luva.Lang.ClassPrototype]] ---@diagnostic disable-line : invisible
-
-
-    -- _LUVA.SecuredObject.Secure(instance, "InstanceBase", proto.PrototypeMetatable)
-    _LUVA.SecuredObject.SecureInstance(instance, proto.PrototypeMetatable)
-
-    _LUVA.Utils.SafeInjectRef(instance.__Methods, { ---@diagnostic disable-line : invisible
-    })
-
-    _LUVA.Utils.SafeInjectRef(instance.__Constants, {   ---@diagnostic disable-line : invisible
-        -- __Type = _LUVA._ParseConstant(_class)
-        __Type = {
-            __Kind = "const",
-            Value = _class,
-            Type = "table",
-            IsByRef = true
-        } --[[@as Luva.Lang.Field]]
-    })
-
-    for identifier, content in pairs(proto.Fields) do
-        instance.__Fields[identifier] = _LUVA.Utils.Copy(content)   ---@diagnostic disable-line : invisible
+    for identifier, content in pairs(proto.__Fields) do
+        rawset(instance, identifier, _LUVA.Utils.Copy(content.Value))
     end
+
+    -- _LUVA.Utils.SafeInjectRef(instance.__Methods, { ---@diagnostic disable-line : invisible
+    -- })
+
+    -- _LUVA.Utils.SafeInjectRef(instance.__Fields, {   ---@diagnostic disable-line : invisible
+    --     -- __Type = _LUVA._ParseConstant(_class)
+    --     __Type = {
+    --         __Kinds = { "field" },
+    --         Value = _class,
+    --         Type = Luva.Type,
+    --         IsByRef = true,
+    --         IsReadOnly = true,
+    --         IsNilable = nil
+    --     } --[[@as Luva.Lang.Field]]
+    -- })
+
+    -- for identifier, content in pairs(proto.Fields) do
+    --     instance.__Fields[identifier] = _LUVA.Utils.Copy(content)   ---@diagnostic disable-line : invisible
+    -- end
 
     -- for identifier, content in pairs(proto.Readonlys) do
     --     instance.__Fields[identifier] = _LUVA.Utils.Copy(content)    ---@diagnostic disable-line : invisible
     -- end
 
     -- by ref
-    instance.__Methods = proto.Methods  ---@diagnostic disable-line : invisible
+    -- instance.__Methods = proto.Methods  ---@diagnostic disable-line : invisible
+
     -- by ref
-    instance.__Accessors = proto.Accessors  ---@diagnostic disable-line : invisible
+    -- instance.__Accessors = proto.Accessors  ---@diagnostic disable-line : invisible
 
     return instance
 end
@@ -91,8 +90,8 @@ function _LUVA._SetupDefaultConstructorAndMaybeCaller(constructors, defaultCalle
     end
 end
 
----@generic TInstance : Luva.Object
----@param resultClass Luva.Type<TInstance>
+
+---@param resultClass Luva.Type
 function _LUVA._SetupConstructorBase(resultClass)
     rawset(resultClass, "__Constructors", {
         DefaultConstructor = nil, ---@diagnostic disable-line : assign-type-mismatch

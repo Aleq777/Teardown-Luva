@@ -6,6 +6,12 @@
 ---@alias Luva.Lang.Identifier string Name for fields etc
 
 ---@alias Luva.Dynamic boolean|string|number|integer|table|function|metatable Not nil
+---@alias Luva.MixedType Luva.Type|type scalar or Luva type
+
+---@generic T : Luva.Object
+---@alias Luva.Lang.Method fun(self: T, ...: any[]): any
+
+---@alias Luva.Tag true|nil
 
 ---@alias Luva.Lang.Config.ImportingEnum
 ---| "luva" # Uses `dofile` with simple module saving
@@ -23,10 +29,6 @@ end
 if _VERSION ~= "Lua 5.1" then
     error ("Invalid Lua version - for Teardown API required is Lua 5.1. Change it in your editor/IDE!")
 end
-
-
----@diagnostic disable-next-line : undefined-global
-import "Luva.Config"
 
 --- Luva's usable module
 Luva = { }
@@ -65,7 +67,7 @@ end
 
 
 
-
+import "Luva.Config"
 
 
 local teardown = LuvaConfig.Environments.Teardown

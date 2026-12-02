@@ -1,0 +1,3 @@
+
+
+Luva.Type = class { }

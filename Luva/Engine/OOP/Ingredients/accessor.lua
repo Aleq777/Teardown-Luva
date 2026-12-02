@@ -4,13 +4,11 @@
 
 
 do
-    ---@generic TChild : Luva.Object
-    ---@generic TField
+    ---@generic TChild : Luva.Object|Luva.Type, TField
     ---@class Luva.Lang.Accessor : Luva.Lang.StrictKind, Luva.Lang.AccessorBuilder
     local __accessor
 
-    ---@generic TChild : Luva.Object
-    ---@generic TField
+    ---@generic TChild : Luva.Object|Luva.Type, TField
     ---@class Luva.Lang.AccessorBuilder
     ---@field public get nil|fun(self: TChild): TField
     ---@field public set nil|fun(self: TChild, value: TField)
@@ -29,7 +27,7 @@ local ERR_EMPTY_ACCESSOR = "Accessor requires at least one function (get and/or 
 
 --- Creates an accessor field <br />
 --- Custom getters and setters
----@generic TChild : Luva.Object
+---@generic TChild : Luva.Object|Luva.Type
 ---@generic TField
 ---@param accessorBuilder Luva.Lang.AccessorBuilder At least one function required (get and/or set)
 ---@return Luva.Lang.Accessor<TChild, TField>
@@ -49,6 +47,6 @@ accessor = function (accessorBuilder)
         error (ERR_EMPTY_ACCESSOR)
     end
 
-    accessorBuilder--[[@as Luva.Lang.Field]].__Kind = "accessor"    ---@diagnostic disable-line : invisible
+    accessorBuilder--[[@as Luva.Lang.Field]].__Kinds = { "accessor" }    ---@diagnostic disable-line : invisible
     return accessorBuilder
 end

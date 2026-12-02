@@ -9,20 +9,20 @@
 ---@generic TVar : Luva.Object|Luva.Dynamic
 ---@generic TNew : Luva.Object|Luva.Dynamic
 ---@param var TVar
----@param newType Luva.Type|type
+---@param newType Luva.MixedType
 ---@return TNew var # converted copy
 ---@nodiscard
 as = function (var, newType)
     local conversion = typeof (var).__Conversions[newType]  ---@diagnostic disable-line : invisible
 
     if not conversion then
-        error ("No possible convertion exists", 2)
+        error ("No possible conversion exists", 2)
     end
-    
-    if type (newType) == "string" and kindof (var) ~= "instance"  then
+
+    if type (newType) == "string" and not kindof (var, "instance") then
         -- from scalar to scalar
         if _LUVA.Utils.Has({ "function", "nil", "thread", "userdata" }--[[@as (type[])]], newType) then
-            error ("No possible convertion existis", 2)
+            error ("No possible conversion existis", 2)
         end
 
         return match (newType, {
